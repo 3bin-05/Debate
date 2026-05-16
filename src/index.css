@@ -1,131 +1,41 @@
-:root {
-  --bg-main: #0B0C10;
-  --bg-accent: #1F2833;
-  --text-main: #C5C6C7;
-  --primary: #66FCF1;
-  --primary-glow: rgba(102, 252, 241, 0.4);
-  --secondary: #45A29E;
-  --glass: rgba(31, 40, 51, 0.6);
-  --glass-border: rgba(102, 252, 241, 0.1);
-  --error: #FF4B2B;
-  --success: #2ECC71;
-  
-  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
-  color-scheme: dark;
-  color: var(--text-main);
-  background-color: var(--bg-main);
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  body {
+    @apply bg-ghost text-ink font-mono selection:bg-glitch selection:text-void;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bebas uppercase tracking-tight;
+  }
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer components {
+  .brutalist-border {
+    @apply border-2 border-void;
+  }
 
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  background: radial-gradient(circle at 50% -20%, #1F2833 0%, #0B0C10 100%);
-}
+  .brutalist-shadow {
+    @apply shadow-brutalist;
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Outfit', sans-serif;
-  color: #FFFFFF;
-  letter-spacing: -0.02em;
-}
+  .brutalist-card {
+    @apply bg-chalk border-2 border-void shadow-brutalist transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutalist-lg active:translate-x-0 active:translate-y-0 active:shadow-none;
+  }
 
-a {
-  font-weight: 500;
-  color: var(--primary);
-  text-decoration: inherit;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
+  .brutalist-button {
+    @apply bg-void text-chalk border-2 border-void px-6 py-2 uppercase font-mono tracking-wide transition-all duration-150 hover:shadow-brutalist-yellow active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:bg-static disabled:border-static disabled:text-ink/50 disabled:cursor-not-allowed;
+  }
 
-a:hover {
-  color: #FFFFFF;
-  text-shadow: 0 0 10px var(--primary-glow);
-}
+  .brutalist-button-secondary {
+    @apply bg-chalk text-void border-2 border-void px-6 py-2 uppercase font-mono tracking-wide transition-all duration-150 hover:shadow-brutalist active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
+  }
 
-button {
-  cursor: pointer;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  padding: 0.8em 1.6em;
-  font-size: 1em;
-  font-weight: 600;
-  font-family: inherit;
-  background-color: var(--primary);
-  color: var(--bg-main);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.1);
-  box-shadow: 0 8px 25px var(--primary-glow);
-}
-
-button:active {
-  transform: translateY(0);
-}
-
-button.secondary {
-  background: var(--glass);
-  color: var(--primary);
-  border: 1px solid var(--glass-border);
-}
-
-button.secondary:hover {
-  background: var(--bg-accent);
-  border-color: var(--primary);
-}
-
-.glass-card {
-  background: var(--glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: 24px;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-}
-
-.glow-text {
-  text-shadow: 0 0 15px var(--primary-glow);
-}
-
-input, textarea {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  padding: 12px 16px;
-  color: white;
-  font-family: 'Inter', sans-serif;
-  width: 100%;
-  outline: none;
-  transition: all 0.3s ease;
-}
-
-input:focus, textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 10px var(--primary-glow);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.fade-in {
-  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  .brutalist-input {
+    @apply bg-chalk border-2 border-void px-4 py-2 font-mono outline-none focus:border-glitch placeholder:text-static placeholder:italic;
+  }
 }
